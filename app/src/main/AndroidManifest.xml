@@ -2,6 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <permission
+        android:name="com.example.csci412assignment2.MSE412"
+        android:protectionLevel="dangerous"/>
+
+    <uses-permission android:name="com.example.csci412assignment2.MSE412"/>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -24,7 +30,8 @@
         </activity>
         <activity
             android:name=".SecondActivity"
-            android:exported="true">
+            android:exported="true"
+            android:permission="com.example.csci412assignment2.MSE412">
             <intent-filter>
                 <action android:name="com.CSCIAssignment2.app.ACTIVITY" />
 
@@ -46,9 +53,8 @@
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:name="com.CSCIAssignment2.app."
                 android:resource="@xml/file_paths" />
         </provider>
     </application>
-
 </manifest>
